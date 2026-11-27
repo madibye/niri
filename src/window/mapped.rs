@@ -607,16 +607,6 @@ impl Mapped {
         self.is_urgent
     }
 
-    /// The forced rendering frame rate in millihertz if enabled (either due to
-    /// the window rule or due to being a cast target), or `None` if disabled.
-    pub fn force_render(&self) -> Option<u32> {
-        if self.is_window_cast_target {
-            Some(0) // use last output's refresh rate
-        } else {
-            self.rules.force_render.map(|fps| fps as u32 * 1000)
-        }
-    }
-
     /// Returns the physical bbox needed to fit a screenshot of this window.
     pub fn capture_bbox(&self, scale: Scale<f64>) -> Rectangle<i32, Physical> {
         self.window.bbox_with_popups().to_physical_precise_up(scale)
